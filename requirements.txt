@@ -1,0 +1,6 @@
+mediapipe~=1.0.1
+opencv-contrib-python>=5.0
+numpy>=2.0
+pillow>=10.0
+pyvirtualcam~=0.15.0
+soundfile>=0.12

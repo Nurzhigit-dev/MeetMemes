@@ -1,0 +1,12 @@
+.venv/
+models/
+__pycache__/
+logs/
+calibration.json
+
+# Your own memes and sounds stay on your computer (most memes are other people's pictures).
+# Only the folders and the generated sample stickers are shared.
+memes/**
+!memes/**/
+!memes/**/sample_sticker.png
+!memes/**/.gitkeep

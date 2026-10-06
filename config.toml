@@ -1,0 +1,121 @@
+# ─────────────────────────────────────────────────────────────────────
+#  MeetFX settings. Save this file and restart MeetFX to apply changes.
+# ─────────────────────────────────────────────────────────────────────
+
+[camera]
+index = 0        # which webcam: 0 is the default one; try 1 or 2 if you have several
+width = 1280
+height = 720
+fps = 30
+
+[output]
+virtual_camera = true  # send the result to "OBS Virtual Camera" (pick it as your camera in Meet)
+mirror = false         # flip what OTHER people see (Meet already mirrors your own self-view)
+
+[preview]
+window = true    # show the preview window (with the buttons)
+mirror = false   # flip only the preview (feels like a mirror); doesn't change the call
+hud = true       # status + hand tracking in the preview. Never sent to the call.
+on_top = false   # keep the preview window above other windows (also the "Pin on top" button)
+
+# ── Buttons & shortcuts ──────────────────────────────────────────────
+# The preview window has buttons for these. The shortcuts below work in ANY app,
+# so you can use them while Meet is in front. Keys: ctrl / alt / shift / win + a letter, digit or F1-F12.
+[controls]
+hotkeys = true
+capture_background = "ctrl+alt+b"
+disappear = "ctrl+alt+d"
+come_back = "ctrl+alt+a"
+countdown = 3    # seconds you get to leave the shot before the background is captured
+
+[gestures]
+hold_time = 0.4        # seconds you have to hold a gesture before it fires
+release_time = 0.3     # how long a gesture can flicker out before it counts as "released"
+min_confidence = 0.55  # 0..1: higher = fewer accidental triggers, lower = more responsive
+extra_gestures = true  # also detect ok 👌, rock 🤘 and call_me 🤙
+
+# ── The disappearing act ─────────────────────────────────────────────
+[disappear]
+gesture = "peace_sideways"  # ✌️ turned on its side (fingers pointing left or right).
+                            # Any trigger name from the Memes list below works here.
+mode = "toggle"    # "toggle": the gesture once to vanish, again to come back
+                   # "hold":   invisible only while you hold the gesture
+style = "dust"     # "dust" (Thanos snap) or "fade"
+duration = 1.2     # seconds the vanishing animation takes
+
+# ── Focus on one person ──────────────────────────────────────────────
+# With other people in the shot, only YOU trigger memes and only you vanish. "You" = the face
+# closest to the camera; MeetFX then sticks with that person (someone leaning in for a moment
+# won't take over). Your hands are the ones nearest to your face, within arm's reach.
+[focus]
+enabled = true
+people = 3           # how many faces to track to tell people apart (more = a little more CPU)
+
+# ── Face tracking ────────────────────────────────────────────────────
+# Triggers from your face: sad (look down + sad face), surprised, side_eye, eyes_closed.
+# Also needed for "thinking" (a finger at your mouth) and "pointing_at_me".
+# MeetFX learns your normal face during the first seconds (and keeps updating it), and scores how
+# far you are from it: 0 = your normal face, 1 = a clear expression. Press F in the preview to see
+# the live scores. Lower number = triggers more easily, higher = only on purpose.
+#
+# EASIEST: click "Calibrate" in the preview (20 seconds). It measures YOUR poses and saves numbers
+# that replace the ones below (in calibration.json; delete that file to use these again).
+[face]
+enabled = true
+sad = 0.35           # how sad your face has to look. 0 = just looking down is enough
+look_down = 8        # degrees you tilt your head down from normal...
+eyes_down = 0.25     # ...or how far your eyes look down from normal
+surprised = 0.6
+side_eye = 0.65      # how far your eyes go to the side
+side_turn = 20       # ...while your head turns less than this many degrees
+side_lids = 0.75     # ...and your eyes aren't more closed than this (narrowed is fine)
+side_down = 0.4      # ...and you're not looking down more than this
+eyes_closed = 0.8    # both eyes shut (not while looking down or laughing)
+
+# ── Sound effects ────────────────────────────────────────────────────
+# Put sound files (mp3, wav, ogg, flac) in the same memes/<trigger>/ folders. A sound with the same
+# name as a meme (noice.png + noice.mp3) plays with that meme; other sounds play with any meme there.
+# To make the people in your call hear them too, see "Sound effects" in README.md.
+[sound]
+enabled = true
+volume = 0.8
+speakers = ""        # where YOU hear sounds. "" = your default speakers. "off" = nowhere.
+call_device = ""     # a second output that carries the sound into the call, e.g. "CABLE Input"
+                     # (run  .venv\Scripts\python -m meetfx --list-audio  to see the names)
+
+# ── Memes ────────────────────────────────────────────────────────────
+# Put images, GIFs or videos into memes/<trigger>/. Each time the trigger fires, one is picked.
+# Hand:       thumbs_up  thumbs_down  open_palm  fist  pointing_up  pointing_at_me  peace  peace_sideways
+#             i_love_you  ok  rock  call_me
+# Two hands:  begging (palms together)   time_out (a T, like a referee)
+# Hand+face:  thinking (finger at your mouth or chin)
+# Face:       sad  surprised  side_eye  eyes_closed
+# An empty folder means that trigger does nothing. (Anything in memes/peace_sideways/ shows while you vanish.)
+#
+# These settings apply to every trigger. Override them for one trigger in a [memes.<trigger>] section.
+[memes]
+position = "hand"     # hand (pops up next to the hand or face that triggered it) | center | top | bottom | left
+                      # right | top-left | top-right | bottom-left | bottom-right | fullscreen
+size = 0.7            # meme height as a fraction of the video height (1.0 = as tall as the picture)
+duration = 3.0        # minimum seconds on screen (it stays for as long as you hold the gesture)
+animation = "pop"     # pop | fade | none
+green_screen = false  # true = cut out the green background (for green-screen meme videos)
+order = "shuffle"     # shuffle | cycle | random  (when a folder has several memes)
+
+# Open palm and fist happen a lot while you talk, so make them harder to fire by accident:
+[memes.open_palm]
+hold_time = 0.8
+
+[memes.fist]
+hold_time = 0.8
+
+# Face triggers can flicker or fire by accident, so they wait a bit longer (hold_time) and then
+# rest for a while (cooldown, in seconds). These are the built-in values; change them if you like.
+# [memes.sad]
+# hold_time = 1.0
+# cooldown = 6.0
+
+# Example: a full-screen green-screen video on thumbs down
+# [memes.thumbs_down]
+# position = "fullscreen"
+# green_screen = true
